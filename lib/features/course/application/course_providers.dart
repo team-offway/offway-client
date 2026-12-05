@@ -1,6 +1,6 @@
 // 코스 조회 provider — 화면 파일 밖에 두어 다른 기능이 화면을 import 하지 않게 한다(#366).
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/constants/trip_constants.dart';
 import '../data/course_repository.dart';

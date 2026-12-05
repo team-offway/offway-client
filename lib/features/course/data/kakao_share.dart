@@ -69,7 +69,7 @@ abstract final class KakaoShare {
       final uri = await WebSharerClient.instance.makeDefaultUrl(
         template: template,
       );
-      return launchUrl(uri, mode: LaunchMode.externalApplication);
+      return await launchUrl(uri, mode: LaunchMode.externalApplication);
     } on Exception {
       return false;
     }

@@ -39,5 +39,13 @@ end
 post_install do |installer|
   installer.pods_project.targets.each do |target|
     flutter_additional_ios_build_settings(target)
+    # Xcode 27.1 은 배포 타깃이 15.0 미만인 타깃을 **오류**로 막는다(#433).
+    # 플러그인 podspec 들이 9.0~13.0 을 선언하고 있어 여기서 끌어올린다 —
+    # 앱 자체가 15.0 이라 실제 지원 범위는 달라지지 않는다
+    target.build_configurations.each do |config|
+      if config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'].to_f < 15.0
+        config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+      end
+    end
   end
 end

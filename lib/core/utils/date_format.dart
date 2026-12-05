@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' show DateUtils;
+import 'package:material_ui/material_ui.dart' show DateUtils;
 
 /// 서버 API가 쓰는 날짜 표기 (ISO-8601, `2026-08-14`).
 ///

@@ -94,6 +94,30 @@
 	<array>
 		<string>remote-notification</string>
 	</array>
+	<!-- UIScene 수명주기(#433). iOS 27 SDK 로 빌드한 앱은 이 선언이 없으면
+	     실행되지 않는다. 창은 하나만 쓴다 — 다중 씬은 Flutter 가 아직 온전히
+	     지원하지 않는다 -->
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneClassName</key>
+					<string>UIWindowScene</string>
+					<key>UISceneDelegateClassName</key>
+					<string>FlutterSceneDelegate</string>
+					<key>UISceneConfigurationName</key>
+					<string>flutter</string>
+					<key>UISceneStoryboardFile</key>
+					<string>Main</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>

@@ -23,8 +23,8 @@ enum TripActivityBridge {
 
     /// 아직 Dart 로 넘기지 못한 기기 토큰.
     ///
-    /// **네이티브가 Dart 보다 먼저 뜬다.** 이 다리는 `didFinishLaunching` 에서
-    /// 걸리는데 Dart 쪽 수신자는 위젯 트리가 선 뒤에 걸린다. 그 사이에 올려
+    /// **네이티브가 Dart 보다 먼저 뜬다.** 이 다리는 엔진이 뜨자마자
+    /// (`didInitializeImplicitFlutterEngine`) 걸리는데 Dart 쪽 수신자는 위젯 트리가 선 뒤에 걸린다. 그 사이에 올려
     /// 보내면 Flutter 가 버퍼링하지 않아 **조용히 사라진다** — 토큰은 바뀔
     /// 때만 다시 오므로 그 실행에서는 영영 등록하지 못한다.
     ///
@@ -34,10 +34,10 @@ enum TripActivityBridge {
     /// Dart 수신자가 걸렸는가 — 서기 전에는 담아만 둔다
     private static var isDartReady = false
 
-    static func register(with controller: FlutterViewController) {
+    static func register(with messenger: FlutterBinaryMessenger) {
         let channel = FlutterMethodChannel(
             name: channelName,
-            binaryMessenger: controller.binaryMessenger
+            binaryMessenger: messenger
         )
         self.channel = channel
         // 엔진이 새로 뜨면(핫 리스타트 포함) Dart 수신자도 사라진다 —

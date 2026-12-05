@@ -918,6 +918,12 @@ void main() {
   });
 
   testWidgets('하단 탭 전환은 좌우 슬라이드 없이 한 프레임에 끝난다', (tester) async {
+    // 폰 폭에서 본다 — 테스트 기본 화면(800×600)은 넓은 화면이라 앱이 본문을
+    // 가운데로 모으고(WideScreenFrame), 제자리가 dx=0 이 아니게 된다
+    tester.view.physicalSize = const Size(402, 874);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
     await tester.pumpWidget(
       ProviderScope(overrides: _serverOverrides, child: const OffwayApp()),
     );

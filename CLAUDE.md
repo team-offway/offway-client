@@ -28,6 +28,7 @@ flutter run --dart-define-from-file=env.json         # 배포 서버 접속 (권
 # 서버는 임시 Basic 게이트(#122) 뒤에 있어 계정 없이 부르면 전부 401이 뜬다
 flutter run --dart-define=API_BASE_URL=<url>         # 주소만 따로 지정할 때 (로컬 백엔드 등)
 flutter run --dart-define=INITIAL_ROUTE=/wizard/calendar  # 특정 화면부터 시작 (개발용)
+flutter run --dart-define=PREVIEW_SCREEN=951x669,r84,b34  # 다른 화면 크기·안전 영역을 축소해 그려 보기 (개발용, 디버그 전용)
 flutter analyze                                      # 정적 분석
 flutter test                                         # 테스트
 dart format .                                        # 포맷
@@ -111,6 +112,8 @@ grep -n "showDialog\|AlertDialog\|showModalBottomSheet" lib/features/<기능>/pr
 | 상단바 SVG 아이콘 버튼 | `AppSvgIconButton` | 44×44 `GestureDetector` + `SvgPicture` 직접 조립 |
 | 화면을 못 그릴 때 오류 | `AppErrorView` (+ `whenRetryable`·`retryFailureToast`) | 재시도 없는 `Center(Text(e.detail))` |
 | 카테고리 칩 줄 | `CategoryChipRow` (`features/region/presentation/widgets/category_chip.dart`) | `CategoryChip` 을 `Row` 로 직접 나열 |
+
+**넓은 화면(아이폰 듀오 펼침 등)** 은 앱 루트의 `WideScreenFrame` 이 본문을 최대 680 폭으로 가운데에 세운다(#433). 화면마다 폭을 제한하지 말고, 폭이 필요하면 `MediaQuery.sizeOf` 를 읽는다 — 틀이 좁힌 폭을 돌려준다. 좌우 안전 영역이 **비대칭**일 수 있으니(듀오는 카메라·상태 표시가 옆에 있다) 좌우 여백을 대칭으로 가정하지 않는다
 
 ### 시안 치수 실측
 

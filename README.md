@@ -197,7 +197,7 @@ docs/live-activity-setup.md    # Live Activity 설정 기록 · 겪은 함정
 
 ### 실행
 
-**Flutter 3.38.4 (stable)** 기준입니다. CI 도 같은 버전으로 검사합니다.
+**Flutter 3.50.2 (stable)** 기준입니다. CI 도 같은 버전으로 검사합니다.
 
 배포 서버가 임시 Basic 게이트 뒤에 있어 계정 없이 부르면 전부 401이 납니다. 먼저 `env.json.example`을 복사해 `env.json`을 만들고 백엔드에게 받은 계정을 넣습니다. **gitignore 대상이라 커밋하지 않습니다.**
 

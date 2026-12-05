@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 /// 타이머 둘레에 흩어 둔 반짝임 — 내 연차·총 연차 화면이 함께 쓴다.
